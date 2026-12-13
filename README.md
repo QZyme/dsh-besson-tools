@@ -4,7 +4,7 @@
 
 - 教程站：https://beishanair.github.io/
 - 主仓库（Skill + MCP + 插件三件套）：https://github.com/QZyme/Besson-Tools
-- 数据：站点 217 篇（2026-11-07 同步），212 章节 + 4 独立文章 + 1 教程总汇页
+- 数据：站点 217 篇（2026-12-13 复核），212 章节 + 4 独立文章 + 1 教程总汇页；站点 2026-12 起把文章标题改成「标题 + 版本 + 加载器」，插件同时保留原名（title）与站点原文（siteTitle）
 
 ## 安装（两种方式任选）
 
@@ -18,7 +18,7 @@ https://github.com/QZyme/dsh-besson-tools
 
 安装后插件页会显示 **11 个组件**（`besson-tutorial-lookup` … `besson-tutorial-env` + `besson-mod-project` / `besson-mod-migrate` / `besson-mod-scaffold` / `besson-mod-mapping`，每工具一行），所有会话可用 11 个 `besson_*` 工具；左上栏出现「北山 Besson 模组助手」入口面板（含实时数据）。
 
-**支持的 DSH 版本**：0.2.2-rc.1 及以上（0.2.1 桌面版已实测：GitHub 仓库地址安装、7 组件加载、工具功能全部通过）。
+**支持的 DSH 版本**：0.3.0-rc.1（已在 0.3.0-rc.1 桌面版实测：11 组件加载、11 个工具可调用、左栏面板可用）。0.2.2-rc.x 亦可运行，但内置预设里的 `dsh-tool-office` 在 0.3 已改名 `dsh-tool-document`，请升到 0.3 或手动改该行。
 
 **方式 2 · 预设内挂载（只在 Besson 预设里用，v2.5.0 起已内置，通常不需要）**：把仓库放进 `.dsh` 下任意目录，在预设插件列表加 7 行（与 `cordis.patch.yml` 相同）：
 

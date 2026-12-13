@@ -1,8 +1,8 @@
-# dsh bundle patch（v2.5.0）：11 个独立组件（每个工具一行）+ 1 个客户端载体行 + 内置预设
+# dsh bundle patch（v2.6.0）：11 个独立组件（每个工具一行）+ 1 个客户端载体行 + 内置预设
 # 第一行 name: 'dsh-besson-tools' 是精确包名行：dsh-client-modules 只扫描精确包名行
 # 才会加载 package.json 的 dsh.client 声明（client.js → 左栏「北山 Besson 模组助手」入口）。
 # 组件清单：lookup/index/series/fetch/plan/compare/env + mod-project/migrate/scaffold/mapping
-# 最后一行是内置 agent 预设「Besson 教程助手」（persona + 教程/模组工具收窄，适配 DSH 0.2.2-rc.x）。
+# 最后一行是内置 agent 预设「Besson 教程助手」（persona + 教程/模组工具收窄，适配 DSH 0.3.0-rc.1；tool-office 已随 0.3 改名为 tool-document）。
 # 安装本包即同时获得预设与 11 个工具；若本地已有同 id(besson) 预设，请删除其中之一避免重复注册。
 - insert:
     - id: besson-tools
@@ -36,7 +36,7 @@
         id: besson
         name: 'Besson 教程助手'
         description: '北山Besson 模组开发助手：教程检索、学习路线、版本对比、环境搭建、工程体检、迁移清单、骨架生成与中文映射（11
-          个工具，数据同步 2026-11-07，217 篇）。'
+          个工具，数据同步 2026-12-13，217 篇；适配 DSH 0.3）。'
         order: 10
         plugins:
           - id: persona
@@ -164,8 +164,8 @@
               searchTimeoutMs: 60000
           - id: present
             name: '@deepseek-ai/dsh-tool-present'
-          - id: tool-office
-            name: '@deepseek-ai/dsh-tool-office'
+          - id: tool-document
+            name: '@deepseek-ai/dsh-tool-document'
           - id: tool-plugin-manager
             name: '@deepseek-ai/dsh-plugin-manager/tools'
             disabled: true
