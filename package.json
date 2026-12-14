@@ -1,7 +1,7 @@
 {
   "name": "dsh-besson-tools",
-  "version": "2.6.0",
-  "description": "北山Besson 模组开发助手（DSH 0.3.0-rc.1 bundle 形态）：11 个工具检索 217 篇教程文章、规划学习路线、对比版本环境差异、抓取文章正文、工程体检、迁移清单、骨架生成与中文映射；Web 左栏面板含实时数据与工具调用统计（数据同步 2026-12-13，站点标题按原文同步为 siteTitle）。 内置「Besson 教程助手」agent 预设（安装即出现）。",
+  "version": "2.7.0",
+  "description": "北山Besson 模组开发助手（DSH 0.3.0-rc.1 bundle 形态）：11 个工具检索 217 篇教程文章、规划学习路线、对比版本环境差异、抓取文章正文、工程体检、迁移清单（含 26.1 无 mappings 的新 Loom 骨架）与中文映射；Web 左栏面板 v2.7.0（四页签：总览 / 速查 / 工具 / 指南，宿主下发章节索引支持离线搜章节、工具调用统计、26.1 环境速查与预设提示词复制；数据同步 2026-12-13，站点标题按原文同步为 siteTitle）。 内置「Besson 教程助手」agent 预设（安装即出现）。",
   "license": "CC-BY-NC-SA-4.0",
   "type": "module",
   "main": "lib/index.js",

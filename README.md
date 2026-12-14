@@ -1,6 +1,6 @@
 # dsh-besson-tools
 
-北山Besson（BeiShan_Besson）Minecraft 模组开发教程的 **DSH 插件**：**11 个独立组件**（每个工具一个组件），覆盖「检索 → 路线规划 → 版本迁移对比 → 环境搭建 → 正文抓取 → 工程体检 → 骨架生成 → 中文映射」全流程；内置 **Web 左栏面板**（实时数据 + 工具速查 + 系列矩阵）。
+北山Besson（BeiShan_Besson）Minecraft 模组开发教程的 **DSH 插件**：**11 个独立组件**（每个工具一个组件），覆盖「检索 → 路线规划 → 版本迁移对比 → 环境搭建 → 正文抓取 → 工程体检 → 骨架生成 → 中文映射」全流程；内置 **Web 左栏面板**（v2.7.0 四页签：总览 / 速查 / 工具 / 指南；宿主路由 `/api/dsh-besson-tools/index` 下发全量章节索引，支持离线章节速查）。
 
 - 教程站：https://beishanair.github.io/
 - 主仓库（Skill + MCP + 插件三件套）：https://github.com/QZyme/Besson-Tools
@@ -52,8 +52,12 @@ bundle 补丁共 **12 行**（1 行客户端载体 + 11 个组件行，每个工
 | `besson-tutorial-plan` | `dsh-besson-tools/plan` | `besson_tutorial_plan` | 按目标生成学习路线（新手/进阶/neoforge/forge/迁移/26.1） |
 | `besson-tutorial-compare` | `dsh-besson-tools/compare` | `besson_tutorial_compare` | 两系列/版本工程与 API 差异对比（11 项） |
 | `besson-tutorial-env` | `dsh-besson-tools/env` | `besson_tutorial_env` | 环境搭建清单与命令 |
+| `besson-mod-project` | `dsh-besson-tools/mod-project` | `besson_mod_project` | 本地模组工程体检（loader/MC/清单/主类/问题清单） |
+| `besson-mod-migrate` | `dsh-besson-tools/mod-migrate` | `besson_mod_migrate` | 跨系列迁移清单（构建/清单/注册/事件/数据生成） |
+| `besson-mod-scaffold` | `dsh-besson-tools/mod-scaffold` | `besson_mod_scaffold` | 生成工程骨架（E 系列已对齐 26.1.2 / Loom 1.15 / 无 mappings 的新结构） |
+| `besson-mod-mapping` | `dsh-besson-tools/mod-mapping` | `besson_mod_mapping` | 中文 ↔ 官方映射名对照 |
 
-> 说明：`lib/index.js`（包主入口）为客户端载体行（空 apply），左栏面板由精确包名行触发；11 个工具由 cordis.patch.yml 的 11 个组件行分别注册。
+> 说明：`lib/index.js`（包主入口）注册宿主数据路由 `/api/dsh-besson-tools/usage` 与 `/api/dsh-besson-tools/index`（面板离线速查索引），左栏面板由精确包名行触发；11 个工具由 cordis.patch.yml 的 11 个组件行分别注册。
 
 ## 系列总览
 
@@ -68,6 +72,8 @@ bundle 补丁共 **12 行**（1 行客户端载体 + 11 个组件行，每个工
 
 ## 版本与许可
 
+- v2.7.0：Web 面板重做（四页签：总览 / 速查 / 工具 / 指南；新增宿主路由 `/api/dsh-besson-tools/index` → 面板离线搜章节；26.1 环境速查、常见坑点、预设提示词一键复制）；`besson_mod_scaffold` 与 `besson_mod_project` 对齐 26.1 新工程（26.1.2 / Loader 0.19.3 / Loom 1.15-SNAPSHOT / Fabric API 0.151.0+26.1.2，无 mappings/Yarn）；站点 2026-12-14 复核无新增
+- v2.6.0：适配 DSH 0.3.0-rc.1（`tool-document`、主题变量、`engines.dsh`）；站点标题同步 `siteTitle`；修正 E 系列缺号；MCP HTTP 单 transport 修复
 - v2.5.0：bundle **内置「Besson 教程助手」agent 预设**（persona 工作流 + 11 工具集），安装插件即自动出现；`cordis.patch.yml` 含预设行
 - v2.4.6：plan/lookup 工程优先（path/series/loader/mcVersion 参数）；lookup 计数区分标题/元数据命中
 - v2.4.5：工具缺陷修复（工程体检模板清单/主入口识别、映射输出合法 JSON、检索评分标题优先、代码块行号清理）
