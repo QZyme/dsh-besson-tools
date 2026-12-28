@@ -1,6 +1,6 @@
 # dsh-besson-tools
 
-北山Besson（BeiShan_Besson）Minecraft 模组开发教程的 **DSH 插件**：**11 个独立组件**（每个工具一个组件），覆盖「检索 → 路线规划 → 版本迁移对比 → 环境搭建 → 正文抓取 → 工程体检 → 骨架生成 → 中文映射」全流程；内置 **Web 左栏面板**（v2.7.0 四页签：总览 / 速查 / 工具 / 指南；宿主路由 `/api/dsh-besson-tools/index` 下发全量章节索引，支持离线章节速查）。
+北山Besson（BeiShan_Besson）Minecraft 模组开发教程的 **DSH 插件**：**11 个独立组件**（每个工具一个组件），覆盖「检索 → 路线规划 → 版本迁移对比 → 环境搭建 → 正文抓取 → 工程体检 → 骨架生成 → 中文映射」全流程；内置 **Web 左栏面板**（v2.8.0 四页签：总览 / 速查 / 工具 / 指南；宿主路由 `/api/dsh-besson-tools/index` 下发全量章节索引，支持离线章节速查）。
 
 - 教程站：https://beishanair.github.io/
 - 主仓库（Skill + MCP + 插件三件套）：https://github.com/QZyme/Besson-Tools
@@ -18,7 +18,7 @@ https://github.com/QZyme/dsh-besson-tools
 
 安装后插件页会显示 **11 个组件**（`besson-tutorial-lookup` … `besson-tutorial-env` + `besson-mod-project` / `besson-mod-migrate` / `besson-mod-scaffold` / `besson-mod-mapping`，每工具一行），所有会话可用 11 个 `besson_*` 工具；左上栏出现「北山 Besson 模组助手」入口面板（含实时数据）。
 
-**支持的 DSH 版本**：0.3.0-rc.1（已在 0.3.0-rc.1 桌面版实测：11 组件加载、11 个工具可调用、左栏面板可用）。0.2.2-rc.x 亦可运行，但内置预设里的 `dsh-tool-office` 在 0.3 已改名 `dsh-tool-document`，请升到 0.3 或手动改该行。
+**支持的 DSH 版本**：0.4.0-rc.1（`engines.dsh: ^0.4.0-rc.1`；已在 0.4.0-rc.1 桌面版实测：11 组件加载、11 个工具可调用、左栏面板可用）。内置预设「Besson 教程助手」已按 0.4 标准预设重建：新增 `progress-updates`、`tool-cordis`、`skill-filesystem.customSkillDirs`，移除已下线的 `workflow-ptc` / `tool-workflow` 与 delegation 分组；子代理三行按标准预设平铺，`applyPatch:false` 等 Besson 预设原有取舍保留。**0.3.x 用户请继续用 v2.7.0**（v2.8.0 的 `engines.dsh` 不再接受 0.3）。
 
 **方式 2 · 预设内挂载（只在 Besson 预设里用，v2.5.0 起已内置，通常不需要）**：把仓库放进 `.dsh` 下任意目录，在预设插件列表加 7 行（与 `cordis.patch.yml` 相同）：
 
@@ -72,6 +72,7 @@ bundle 补丁共 **12 行**（1 行客户端载体 + 11 个组件行，每个工
 
 ## 版本与许可
 
+- v2.8.0：适配 DSH 0.4.0-rc.1——内置预设按 0.4 标准预设重建（`progress-updates`、`tool-cordis`、`skill-filesystem.customSkillDirs`；移除已下线的 `workflow-ptc` / `tool-workflow` 及旧 delegation 分组）；`engines.dsh` 升为 `^0.4.0-rc.1`；`client.js` 与宿主路由接口核对无需改动，版本号统一 2.8.0
 - v2.7.0：Web 面板重做（四页签：总览 / 速查 / 工具 / 指南；新增宿主路由 `/api/dsh-besson-tools/index` → 面板离线搜章节；26.1 环境速查、常见坑点、预设提示词一键复制）；`besson_mod_scaffold` 与 `besson_mod_project` 对齐 26.1 新工程（26.1.2 / Loader 0.19.3 / Loom 1.15-SNAPSHOT / Fabric API 0.151.0+26.1.2，无 mappings/Yarn）；站点 2026-12-14 复核无新增
 - v2.6.0：适配 DSH 0.3.0-rc.1（`tool-document`、主题变量、`engines.dsh`）；站点标题同步 `siteTitle`；修正 E 系列缺号；MCP HTTP 单 transport 修复
 - v2.5.0：bundle **内置「Besson 教程助手」agent 预设**（persona 工作流 + 11 工具集），安装插件即自动出现；`cordis.patch.yml` 含预设行
